@@ -20,7 +20,7 @@ features:
     linkText: 開啟書目
     link: /developer/
   - title: 臨床醫師版
-    details: 四門課，以診前摘要為例，說明工具編排、品質評估、院內上線和人機分工。
+    details: 四門課分別解答工具怎麼編排、品質怎麼驗證、服務怎麼上線，以及臨床團隊怎麼和 agent 分工。
     linkText: 開啟書目
     link: /clinical/
 ---

@@ -4,7 +4,9 @@ title: OpenAI｜Agent 與工具編排
 
 # OpenAI Academy｜Agent 與工具編排
 
-門診摘要可以由固定程式從數個來源取資料，再讓模型寫草稿。只有在資料衝突、查找路徑因個案而異時，才需要考慮讓 agent 決定下一步。這堂課的主線就是**把模型的判斷和應用程式的控制權分清楚**。
+[![依工作決定型態。文字回答用聊天，已知步驟用固定流程，下一步取決於工具結果時可用 agent。](/clinical/figures/orchestration-paths.webp)](/clinical/figures/orchestration-paths.webp)
+
+**哪些步驟該交給 agent？** 先問下一步能否事先寫成規則。如果能，就可以由程式安排。當下一步取決於查詢結果或使用者補充的資訊，才需要考慮讓模型在限定範圍內挑選工具。系統仍要定義可用的工具和先等人核准的動作。
 
 本章依 2026 年 8 月 26 日 Builder Bootcamp 的 49 頁參與者投影片整理。頁碼依 PDF 頁序。 [活動頁](https://academy.openai.com/public/clubs/builders-etkn1/events/builder-bootcamp-agents-dnn3r6iuhf) · [官方投影片](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf) · [回放](https://academy.openai.com/public/videos/builder-bootcamp-agents-2026-08-31)
 
@@ -20,6 +22,14 @@ title: OpenAI｜Agent 與工具編排
 
 ## Agent loop 如何停下來
 
+[![模型先提出工具請求，由應用程式驗證參數、權限和人工核准，再執行並回傳結果。](/clinical/figures/tool-call-boundary.webp)](/clinical/figures/tool-call-boundary.webp)
+
+工具每回傳一次，模型就有機會重新決定下一步。由應用程式設定暫停、錯誤和步數上限，並保留需要交接的事項。
+
+**實作補充。** Agents SDK 把待核准的工具呼叫回傳給應用程式，讓人同意或拒絕，再用同一份 `RunState` 恢復執行。啟用核准前檢查時，SDK 會在顯示核准前檢查參數，並在工具執行前再檢查一次。 [Agents SDK 人工核准指南](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/)
+
+::: details 展開執行步驟與 SDK 細節
+
 1. 把任務目標和初始脈絡交給模型。
 2. 模型提出工具請求，由執行端依契約檢查，再回傳結果。
 3. 模型依結果決定繼續查詢、提出最終輸出，或停在待核准的動作。
@@ -29,6 +39,8 @@ SDK 的 Runner 代為執行這個循環。應用程式仍要負責請求、工�
 
 選模型時先看各步驟需要的判斷。講義用當時的 GPT‑5.6 Luna 做大量規格較明確的工作，Sol 做複雜規劃，Terra 處理成本與推理要求居中的步驟。以完整任務來評估分工，才能知道省下的成本有沒有轉成下游錯誤。
 
+:::
+
 ## 決定工具怎麼編排
 
 | 方式 | 何時使用 | 要檢查什麼 |
@@ -37,9 +49,13 @@ SDK 的 Runner 代為執行這個循環。應用程式仍要負責請求、工�
 | Programmatic Tool Calling（PTC） | 大量且可預測的讀取，適合以程式篩選、合併、排序 | 減少來回的同時，是否保留必要資料 |
 | Hybrid | 先批次取得與縮減資料，再逐步判斷或核准 | 兩段之間交付的欄位、出錯時的處理 |
 
+**臨床延伸。** 批次整理近一年的本院與外院檢驗時，保留日期、院所、單位和來源識別。兩筆數值一樣但來自不同院所時，是否能合併應由去重規則與測試案例決定。若來源存在矛盾，保留兩筆並交由醫師判讀。
+
+::: details 展開 PTC 與 API 細節
+
 PTC 的講義範例由平台上的 JavaScript 協調符合條件的工具。遇到應用程式持有的工具，執行會暫停，由應用程式實際呼叫，再交回結果接續。課程也介紹 prompt caching、推理脈絡延續、compaction 與多 agent 協調。可針對同一組任務比較 Direct、PTC 和 Hybrid 的資料完整性、成本與延遲。參見投影片 p.21–24、38。
 
-**臨床延伸。** 批次整理近一年的本院與外院檢驗時，保留日期、院所、單位和來源識別。兩筆數值一樣但來自不同院所時，是否能合併應由去重規則與測試案例決定。若來源存在矛盾，保留兩筆並交由醫師判讀。
+:::
 
 ## 先把工具契約寫清楚
 
@@ -75,4 +91,4 @@ PTC 的講義範例由平台上的 JavaScript 協調符合條件的工具。遇�
 
 先記錄執行軌跡（trace），釐清第一次出錯的位置，將失敗寫成測試，再修改和重跑。檢索要先確認找得到正確資料，接著看生成是否忠實引用。語音和影像任務需要用原始媒介核查。一般 SDK trace 可用來檢查模型與工具呼叫、交接、護欄及應用程式補記的事件。參見投影片 p.36–39、47–49。
 
-**臨床延伸。** 診前摘要的第一組測試可以放三個病例情境：有來源且互相一致、來源互相矛盾、外院查詢失敗。核對每個情境的資料來源、缺漏說明、覆核狀態和工具行為。下一章把這些要求寫成[可重複執行的評估](./agent-evals.md)。
+**臨床延伸。** 要比較不同的檢驗查詢編排，可以固定三種情境：來源一致、來源互相矛盾、外院查詢失敗。分別核對用到的資料來源、錯誤回報、必要的人工覆核和完成時間。

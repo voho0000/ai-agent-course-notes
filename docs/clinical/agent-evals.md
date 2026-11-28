@@ -4,6 +4,8 @@ title: DeepLearning.AI × Arize｜Agent 評估
 
 # DeepLearning.AI × Arize｜評估與改進 Agent
 
+[![從執行紀錄觀察錯誤，把要求寫成測試基準，用經驗證的評分方法比較版本，再把新失敗加回案例集。](/clinical/figures/evaluation-cycle.webp)](/clinical/figures/evaluation-cycle.webp)
+
 假設摘要寫著「外院沒有用藥紀錄」，但查詢工具實際上逾時了。句子通順，病歷也成功打開，真正的問題在於系統錯把**資料未取得**解讀成**紀錄不存在**。評估 agent 要回答實際發生了什麼，以及下次怎麼早一點發現。
 
 課程用了 Northwind 服飾客服與收容所志工配對兩個案例。Northwind 在第三模組提供商品目錄協助，後續模組擴充到訂單與退款，因此兩個版本的允許動作不同。本章依五個模組的 28 段影片與可讀的 tracing 教材整理。實作 Lab、計分 Lab 與完整測驗由課程平台提供，需依課程權限開啟。 [課程介紹](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications) · [課程學習站](https://learn.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)
@@ -18,7 +20,7 @@ title: DeepLearning.AI × Arize｜Agent 評估
 | 答對了，但有沒有查對人、照順序做、等到確認？ | [4. 核對動作、順序與結果](./evals-actions.md) | 分層的結果與可追溯的失敗原因 |
 | 修好一種錯誤後，其他能力還在嗎？ | [5. 比較版本並持續改進](./evals-improve.md) | 同一基準上的前後比較與新增回歸案例 |
 
-## 用一個臨床例子練完整流程
+::: details 展開練習｜把查詢逾時變成測試案例
 
 1. **觀察。** 打開那份誤寫「外院無紀錄」的摘要，從 trace 確認工具回傳逾時，以及後續工作是否仍繼續。
 2. **建基準。** 分別設計「查到紀錄」「確實查無」「查詢超時」「沒有權限」四類。逐案寫下應呈現的狀態及能否繼續。
@@ -26,4 +28,4 @@ title: DeepLearning.AI × Arize｜Agent 評估
 4. **改進。** 假設問題是工具回傳值含糊，就先修工具的狀態欄位。使用相同案例比較兩版，檢查舊版正常查到資料的情境是否仍能產出摘要。
 5. **回到現場。** 把新出現的失敗案例納入測試。因測試集可能特意收錄難例，基準分數與真實使用中的錯誤率要各自追蹤。
 
-這個例子貫穿後面的五頁，案例都使用示意情境。
+:::

@@ -4,6 +4,8 @@ title: 把要求寫成測試案例
 
 # 模組 2｜把要求寫成測試案例
 
+[![同一項要求至少考慮資料齊全、部分缺漏、查詢失敗及來源矛盾，並為每種情境寫下預期行為。](/clinical/figures/benchmark-scenarios.webp)](/clinical/figures/benchmark-scenarios.webp)
+
 「摘要要完整」很難評。先問什麼資訊一定要呈現、哪種缺漏要標出、什麼情況要交回醫師。把答案寫成可核對的行為，才有比較版本用的 **benchmark（固定測試基準）**。
 
 ## 從三個地方找到要求

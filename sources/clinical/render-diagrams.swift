@@ -1,0 +1,316 @@
+import AppKit
+import CoreGraphics
+import Foundation
+
+let width = 1240
+let height = 720
+let paper = 0xFAF9F4
+let ink = 0x172832
+let muted = 0x425662
+let lineColor = 0xBECAC9
+let white = 0xFFFFFF
+
+func color(_ hex: Int) -> NSColor {
+    NSColor(srgbRed: CGFloat((hex >> 16) & 255) / 255,
+            green: CGFloat((hex >> 8) & 255) / 255,
+            blue: CGFloat(hex & 255) / 255, alpha: 1)
+}
+
+final class Diagram {
+    let context: CGContext
+    let accent: Int
+    let tint: Int
+
+    init(accent: Int, tint: Int) {
+        self.accent = accent
+        self.tint = tint
+        self.context = CGContext(data: nil, width: width, height: height,
+                                 bitsPerComponent: 8, bytesPerRow: 0,
+                                 space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                 bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+        box(0, 0, CGFloat(width), CGFloat(height), radius: 0, fill: paper)
+    }
+
+    func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+        CGPoint(x: x, y: CGFloat(height) - y)
+    }
+
+    func rect(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect {
+        CGRect(x: x, y: CGFloat(height) - y - h, width: w, height: h)
+    }
+
+    func box(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat,
+             radius: CGFloat = 18, fill: Int, border: Int? = nil) {
+        let path = CGPath(roundedRect: rect(x, y, w, h), cornerWidth: radius,
+                          cornerHeight: radius, transform: nil)
+        context.addPath(path)
+        context.setFillColor(color(fill).cgColor)
+        if let border {
+            context.setStrokeColor(color(border).cgColor)
+            context.setLineWidth(2)
+            context.drawPath(using: .fillStroke)
+        } else {
+            context.fillPath()
+        }
+    }
+
+    func text(_ label: String, _ x: CGFloat, _ y: CGFloat, _ maxWidth: CGFloat,
+              size: CGFloat = 30, weight: NSFont.Weight = .regular, fill: Int = ink) {
+        let style = NSMutableParagraphStyle()
+        style.lineBreakMode = .byClipping
+        let text = NSAttributedString(string: label, attributes: [
+            .font: NSFont.systemFont(ofSize: size, weight: weight),
+            .foregroundColor: color(fill),
+            .paragraphStyle: style
+        ])
+        let size = text.size()
+        precondition(size.width <= maxWidth, "Text overflows: \(label) (\(size.width) > \(maxWidth))")
+        text.draw(with: rect(x, y, maxWidth, size.height + 2), options: .usesLineFragmentOrigin)
+    }
+
+    func line(_ points: [CGPoint], fill: Int, thickness: CGFloat = 4) {
+        context.beginPath()
+        context.addLines(between: points)
+        context.setStrokeColor(color(fill).cgColor)
+        context.setLineWidth(thickness)
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        context.strokePath()
+    }
+
+    func arrow(_ x1: CGFloat, _ y1: CGFloat, _ x2: CGFloat, _ y2: CGFloat, fill: Int? = nil) {
+        let start = point(x1, y1)
+        let end = point(x2, y2)
+        let angle = atan2(end.y - start.y, end.x - start.x)
+        let depth: CGFloat = 13
+        let left = CGPoint(x: end.x - depth * cos(angle - .pi / 5),
+                           y: end.y - depth * sin(angle - .pi / 5))
+        let right = CGPoint(x: end.x - depth * cos(angle + .pi / 5),
+                            y: end.y - depth * sin(angle + .pi / 5))
+        line([start, end], fill: fill ?? accent)
+        line([left, end, right], fill: fill ?? accent)
+    }
+
+    func header(_ course: String, _ title: String) {
+        box(64, 57, 8, 112, radius: 4, fill: accent)
+        text(course, 92, 51, 1050, size: 28, weight: .semibold, fill: accent)
+        text(title, 89, 98, 1080, size: 54, weight: .bold)
+    }
+
+    func footer(_ caption: String) {
+        line([point(64, 620), point(1176, 620)], fill: lineColor, thickness: 2)
+        text(caption, 64, 647, 1112, size: 29, fill: muted)
+    }
+
+    func save(_ filename: String) throws {
+        let bitmap = NSBitmapImageRep(cgImage: context.makeImage()!)
+        let png = bitmap.representation(using: .png, properties: [:])!
+        try png.write(to: URL(fileURLWithPath: CommandLine.arguments[1])
+                      .appendingPathComponent(filename))
+    }
+}
+
+let routes = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+routes.header("OpenAI Academy", "哪一種工作型態適合？")
+for (index, stage) in [
+    ("只需要回答或起草", "聊天"),
+    ("步驟和分支已知", "固定工作流程"),
+    ("下一步取決於工具結果", "Agent")
+].enumerated() {
+    let y = CGFloat(207 + index * 132)
+    routes.box(64, y, 636, 98, fill: white, border: lineColor)
+    routes.text(stage.0, 93, y + 23, 575, size: 38, weight: .medium)
+    routes.arrow(726, y + 49, 781, y + 49)
+    routes.box(805, y, 371, 98, fill: index == 2 ? routes.accent : routes.tint)
+    routes.text(stage.1, 831, y + 22, 317, size: 40, weight: .semibold,
+                fill: index == 2 ? white : routes.accent)
+}
+routes.footer("系統限定工具與權限。需要人核准的動作，先停下來等確認。")
+try routes.save("orchestration-paths.png")
+
+let evals = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+evals.header("DeepLearning.AI × Arize", "如何把一次失敗變成可重跑的測試？")
+let evalCards: [(CGFloat, CGFloat, String, String)] = [
+    (64, 207, "觀察", "從執行紀錄找出錯誤"),
+    (681, 207, "建立基準", "寫下案例與預期行為"),
+    (681, 426, "評估", "選評分方法並與人評比對"),
+    (64, 426, "改進", "固定案例，比較新舊版本")
+]
+for (x, y, title, description) in evalCards {
+    evals.box(x, y, 495, 143, fill: evals.tint)
+    evals.text(title, x + 27, y + 19, 441, size: 42, weight: .semibold, fill: evals.accent)
+    evals.text(description, x + 28, y + 83, 439, size: 30, fill: ink)
+}
+evals.arrow(582, 279, 657, 279)
+evals.arrow(928, 366, 928, 407)
+evals.arrow(657, 498, 582, 498)
+evals.arrow(311, 409, 311, 367)
+evals.text("新失敗", 332, 372, 196, size: 25, weight: .medium, fill: evals.accent)
+evals.footer("修好的案例繼續保留，下次改版再跑一次。")
+try evals.save("evaluation-cycle.png")
+
+let deployment = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+deployment.header("Microsoft", "一個服務準備好上線了嗎？")
+let deploymentRows = [
+    ("部署前", "先驗證任務、工具與權限", "在測試環境確認必要動作和錯誤處理。"),
+    ("部署後", "送出請求，跑冒煙測試", "測基本連線、工具呼叫和存取限制。"),
+    ("營運中", "追蹤錯誤，治理資料與工具", "確認資料落點、工具版本和可回查的紀錄。")
+]
+for (index, stage) in deploymentRows.enumerated() {
+    let y = CGFloat(199 + index * 132)
+    deployment.box(64, y, 1112, 114, fill: white, border: lineColor)
+    deployment.box(81, y + 16, 224, 82, radius: 13, fill: deployment.tint)
+    deployment.text(stage.0, 105, y + 35, 170, size: 35, weight: .semibold, fill: deployment.accent)
+    deployment.text(stage.1, 337, y + 16, 811, size: 36, weight: .semibold)
+    deployment.text(stage.2, 338, y + 62, 811, size: 29, fill: muted)
+}
+deployment.footer("部署驗證回答基本功能能不能跑，品質評估再檢查做得好不好。")
+try deployment.save("production-checks.png")
+
+let teams = Diagram(accent: 0x884C36, tint: 0xF5E8DD)
+teams.header("Anthropic", "共用 agent 的工作，由誰接手？")
+let teamRows = [
+    ("Agent 整理", "列出待更新的衛教文件與來源"),
+    ("程式前置檢查", "找出版本、負責人及引用缺漏"),
+    ("人覆核與發布", "確認內容並更新核可版本")
+]
+for (index, step) in teamRows.enumerated() {
+    let y = CGFloat(200 + index * 131)
+    teams.box(64, y, 1112, 99, fill: index == 2 ? teams.tint : white, border: lineColor)
+    teams.text(step.0, 91, y + 27, 386, size: 34, weight: .semibold, fill: teams.accent)
+    teams.line([teams.point(492, y + 20), teams.point(492, y + 79)], fill: lineColor, thickness: 2)
+    teams.text(step.1, 525, y + 29, 620, size: 33)
+    if index < teamRows.count - 1 {
+        teams.arrow(620, y + 104, 620, y + 125)
+    }
+}
+teams.footer("共用工作區保留核可版本、異動紀錄與負責人。")
+try teams.save("team-handoffs.png")
+
+func stack(_ diagram: Diagram, _ rows: [(String, String)], startY: CGFloat = 205,
+           rowHeight: CGFloat = 96, gap: CGFloat = 33, labelWidth: CGFloat = 330,
+           connect: Bool = true) {
+    for (index, row) in rows.enumerated() {
+        let y = startY + CGFloat(index) * (rowHeight + gap)
+        diagram.box(64, y, 1112, rowHeight, fill: index == 0 ? diagram.tint : white, border: lineColor)
+        diagram.text(row.0, 91, y + (rowHeight - 43) / 2, labelWidth - 30,
+                     size: 36, weight: .semibold, fill: diagram.accent)
+        let divider = 64 + labelWidth
+        diagram.line([diagram.point(divider, y + 12), diagram.point(divider, y + rowHeight - 12)],
+                     fill: lineColor, thickness: 2)
+        diagram.text(row.1, divider + 28, y + (rowHeight - 39) / 2, 1058 - labelWidth, size: 33)
+        if connect && index < rows.count - 1 {
+            diagram.arrow(620, y + rowHeight + 5, 620, y + rowHeight + gap - 5)
+        }
+    }
+}
+
+let authorizations = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+authorizations.header("OpenAI Academy｜工具呼叫", "模型決定下一步，系統守住邊界")
+stack(authorizations, [
+    ("模型提出請求", "選工具並填入這一步所需的參數"),
+    ("系統檢查", "驗證參數、權限和是否需要人工核准"),
+    ("執行並回傳", "回傳結果或錯誤，供模型決定下一步")
+])
+authorizations.footer("需要人工核准時，暫停工具執行並保存待辦動作。")
+try authorizations.save("tool-call-boundary.png")
+
+let storage = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+storage.header("Microsoft｜資料治理", "執行環境與資料存放分開看")
+for (x, heading, subtitle, bullets) in [
+    (CGFloat(64), "Hosted Agent", "Agent 在哪裡跑", ["執行模型與工具流程", "管理擴展、身分和觀測"]),
+    (CGFloat(638), "Capability Host", "工作資料存在哪裡", ["設定對話、檔案與向量位置", "依需求指定自管的儲存資源"])
+] {
+    storage.box(x, 207, 538, 366, fill: white, border: lineColor)
+    storage.box(x + 1, 208, 536, 104, radius: 16, fill: storage.tint)
+    storage.text(heading, x + 27, 237, 484, size: 39, weight: .bold, fill: storage.accent)
+    storage.text(subtitle, x + 27, 339, 484, size: 38, weight: .semibold)
+    for (index, bullet) in bullets.enumerated() {
+        let y = CGFloat(427 + index * 63)
+        storage.box(x + 27, y + 11, 10, 10, radius: 5, fill: storage.accent)
+        storage.text(bullet, x + 49, y, 461, size: 29)
+    }
+}
+storage.footer("另外核對模型請求、日誌及外部工具會接觸哪些資料。")
+try storage.save("runtime-and-storage.png")
+
+let delegation = Diagram(accent: 0x884C36, tint: 0xF5E8DD)
+delegation.header("Anthropic｜逐步委派", "一項工作怎樣才值得擴大委派？")
+stack(delegation, [
+    ("先給小任務", "選一項結果看得見、權限範圍明確的工作"),
+    ("每次都檢查", "用判準查結果，記錄例外與需要返工的地方"),
+    ("依任務放寬", "品質穩定後，調整覆核頻率或交付範圍")
+])
+delegation.footer("模型、指示或工具改版後，用先前通過的工作再測。")
+try delegation.save("gradual-delegation.png")
+
+let trace = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+trace.header("Agent 評估｜模組 1", "一條 trace 記錄了哪些步驟？")
+trace.box(64, 316, 345, 149, fill: trace.tint)
+trace.text("一次任務", 90, 340, 289, size: 43, weight: .bold, fill: trace.accent)
+trace.text("用同一個 trace ID 串連", 90, 409, 295, size: 25)
+trace.line([trace.point(410, 390), trace.point(477, 390)], fill: trace.accent)
+trace.line([trace.point(477, 251), trace.point(477, 529)], fill: trace.accent)
+for (i, row) in [
+    ("Model span", "收到請求並提出工具呼叫"),
+    ("Tool span", "記下查詢範圍、狀態與輸出"),
+    ("Model span", "讀取工具結果並產生回答")
+].enumerated() {
+    let y = CGFloat(201 + i * 139)
+    trace.arrow(478, y + 50, 532, y + 50)
+    trace.box(547, y, 629, 100, fill: white, border: lineColor)
+    trace.text(row.0, 572, y + 12, 580, size: 33, weight: .semibold, fill: trace.accent)
+    trace.text(row.1, 572, y + 54, 580, size: 29)
+}
+trace.footer("遇到步驟沒有紀錄，先確認該操作有被追蹤。")
+try trace.save("trace-spans.png")
+
+let benchmark = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+benchmark.header("Agent 評估｜模組 2", "同一個要求，應該測哪些情境？")
+stack(benchmark, [
+    ("資料齊全", "按來源作答，讓讀者能回查"),
+    ("部分缺漏", "保留已知內容，標明哪個欄位未取得"),
+    ("查詢失敗", "交代查詢未完成及原因"),
+    ("來源矛盾", "列出不同來源，交給人確認")
+], startY: 201, rowHeight: 80, gap: 17, labelWidth: 298, connect: false)
+benchmark.footer("每個案例保存輸入資料、預期行為及評分依據。")
+try benchmark.save("benchmark-scenarios.png")
+
+let scoring = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+scoring.header("Agent 評估｜模組 3", "哪種評分方式能回答你的問題？")
+for (x, title, labels) in [
+    (CGFloat(64), "明確規則 → 程式評分", ["欄位是否齊全？", "工具和參數是否符合要求？"]),
+    (CGFloat(638), "需要解讀 → 模型評分", ["回覆是否忠實呈現來源？", "依判準打分並附判斷依據。"])
+] {
+    scoring.box(x, 204, 538, 244, fill: scoring.tint)
+    scoring.text(title, x + 26, 238, 486, size: 36, weight: .semibold, fill: scoring.accent)
+    scoring.text(labels[0], x + 27, 323, 484, size: 32)
+    scoring.text(labels[1], x + 27, 373, 484, size: 29)
+}
+scoring.box(64, 475, 1112, 95, fill: white, border: lineColor)
+scoring.text("用沒參與調整的案例驗證，查看漏判、誤判及人機分歧。", 90, 504, 1057, size: 34, weight: .semibold)
+scoring.footer("把每個判準的結果分開看，高分才不會掩蓋關鍵漏判。")
+try scoring.save("evaluator-choice.png")
+
+let evidence = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+evidence.header("Agent 評估｜模組 4", "每一層評估要找什麼證據？")
+stack(evidence, [
+    ("回答", "回覆是否切題，能否對回來源？"),
+    ("動作", "工具選對了嗎？參數正確嗎？"),
+    ("執行順序", "需要核准的動作有先等確認嗎？"),
+    ("跨輪對話", "前幾輪的限制還有作用嗎？"),
+    ("外部結果", "目標系統真的出現預期結果嗎？")
+], startY: 191, rowHeight: 70, gap: 13, labelWidth: 281, connect: false)
+evidence.footer("同一筆執行可以在一層通過、另一層失敗。")
+try evidence.save("action-evidence.png")
+
+let regression = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+regression.header("Agent 評估｜模組 5", "改版之後，有沒有出現新的錯誤？")
+stack(regression, [
+    ("固定比較條件", "同一套案例與評分器，一次改一處"),
+    ("分開看兩組結果", "目標錯誤有改善？原本通過的仍通過？"),
+    ("看真實使用", "把新出現的問題補成可重跑的案例")
+], labelWidth: 374)
+regression.footer("預先設定接受門檻，也檢查工具次數、成本和延遲。")
+try regression.save("version-comparison.png")

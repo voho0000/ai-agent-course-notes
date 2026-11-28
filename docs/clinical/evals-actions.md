@@ -4,6 +4,8 @@ title: 核對動作、順序與結果
 
 # 模組 4｜核對動作、順序與結果
 
+[![五層證據各自核對回答、工具動作、執行順序、跨輪限制和外部結果。](/clinical/figures/action-evidence.webp)](/clinical/figures/action-evidence.webp)
+
 課程的退款 agent 用對了工具、訂單與金額，資料庫也顯示退款成功。但客戶先前要求確認金額後才能退，agent 提早一輪退款。要看出問題，必須把這次操作放回整段對話。
 
 ## 每一層用相應的證據

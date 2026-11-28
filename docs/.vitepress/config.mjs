@@ -1,8 +1,5 @@
 import { defineConfig } from 'vitepress'
 
-const repository = process.env.GITHUB_REPOSITORY || 'voho0000/ai-agent-course-notes'
-const github = `https://github.com/${repository}`
-
 export default defineConfig({
   lang: 'zh-Hant',
   title: 'AI Agent 課程筆記',
@@ -51,7 +48,7 @@ export default defineConfig({
         {
           text: '臨床醫師版',
           items: [
-            { text: '目錄與閱讀路線', link: '/clinical/' },
+            { text: '四門課總覽', link: '/clinical/' },
             { text: 'OpenAI｜Agent 與工具編排', link: '/clinical/agent-orchestration' },
             {
               text: 'DeepLearning.AI × Arize｜Agent 評估',
@@ -102,11 +99,6 @@ export default defineConfig({
     outline: { level: [2, 3], label: '本章目錄' },
     docFooter: { prev: '上一章', next: '下一章' },
     lastUpdated: { text: '最近更新', formatOptions: { dateStyle: 'medium' } },
-    editLink: {
-      pattern: `${github}/edit/main/docs/:path`,
-      text: '在 GitHub 編輯本章'
-    },
-    socialLinks: [{ icon: 'github', link: github }],
     langMenuLabel: '語言',
     sidebarMenuLabel: '章節目錄',
     returnToTopLabel: '回到頂端',

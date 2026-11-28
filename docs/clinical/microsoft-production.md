@@ -4,6 +4,8 @@ title: Microsoft｜從原型到上線
 
 # Microsoft｜從原型到上線
 
+[![從部署前的任務與工具驗證，走到部署後的冒煙測試，以及營運期間的資料與工具治理。](/clinical/figures/production-checks.webp)](/clinical/figures/production-checks.webp)
+
 原型能回答問題之後，下一步是驗證部署後還能正常呼叫工具、失敗時能追查、資料按設計保存。Microsoft 課程用**新進開發者助理**串起這條路，從任務設計走到 Microsoft Foundry 託管、部署驗證、工具治理及跨服務協調。
 
 以下按七堂官方 GitHub 教材整理。前四堂有官方繁中翻譯可對照。產品介面與參數屬課程示範，實作時可從原始教材進入對應版本。 [官方課程與範例](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production) · [繁中教材](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production/tree/main/translations/zh-TW)
@@ -12,13 +14,13 @@ title: Microsoft｜從原型到上線
 
 課程先區分三類新人需求：找同事、推薦第一個任務、找學習資源和程式範例。每個情境都寫下負責的任務、可用的工具與預期結果。模型理解需求及工具描述，工具提供資料或動作，記憶讓工作脈絡跨輪延續。這裡的 context engineering 是確保正確的資訊在需要時送到正確位置。 [Agent Design](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production/tree/main/lesson-1-agent-design)
 
-**臨床延伸。** 診前摘要可先把工具按資料來源和權限拆開，再決定是否需要獨立的 agent。
+**臨床延伸。** 以院內工作流程查詢助理為例，按資料來源和權限拆開工具，再定義每項交付怎樣才算完成。
 
 | 工作 | 可用資料或工具 | 可驗收的交付 |
 | --- | --- | --- |
-| 整理近期就醫 | 已授權的本院及跨院查詢 | 有日期及可回查來源的清單 |
-| 查院內核可指引 | 指引庫檢索 | 有來源、版本及適用條件的段落 |
-| 組成診前草稿 | 上述查詢結果 | 附依據的草稿，缺漏及矛盾有標示 |
+| 查檢查申請流程 | 已核可的院內作業指引 | 有文件版本及適用範圍的步驟 |
+| 找承辦窗口 | 已授權的院內聯絡目錄 | 可回查的部門與聯絡資訊 |
+| 查詢申請進度 | 限定權限的唯讀查詢 | 附查詢時間和來源的狀態 |
 
 ## 第 2 堂｜把各個角色先跑通
 
@@ -32,7 +34,13 @@ title: Microsoft｜從原型到上線
 | Smoke test（部署冒煙測試） | 基本連線、回應及限制是否能運作？ | 部署後快速跑一組 |
 | Evaluation（品質評估） | 回答、依據和工具行為是否達到要求？ | 固定基準比較、發版前或定期抽測 |
 
+**實作補充。** Foundry 可連接 Application Insights 收集執行紀錄。接好後先用一筆合成請求確認能找回這次執行、工具呼叫、耗時和錯誤，再確認輸入與輸出欄位有哪些會被收集，以及誰能讀這些紀錄。 [Microsoft Learn 追蹤設定指南](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup)
+
+::: details 展開四種 Foundry 評分器
+
 課程的評估腳本執行工作流程，取得已保存的 response ID，再把同一筆 response 交給四種 Foundry 評分器。**Relevance** 看是否回答請求，**groundedness** 看有無資料支持，**tool-call accuracy** 檢查工具與參數，**tool-output utilization** 檢查是否用了工具結果。如果 groundedness 掉分，先看 trace 裡是否有找到資料，再判斷是檢索本身失敗，還是模型沒有用到正確資料。 [Agent Evaluations](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production/tree/main/lesson-3-agent-evals)
+
+:::
 
 ## 第 4 堂｜部署後實際送請求
 
@@ -41,6 +49,8 @@ title: Microsoft｜從原型到上線
 在 CI 先做語法與連結檢查，部署後再向 Responses endpoint 發送 smoke test。課程測試服務可達、員工搜尋、學習建議、程式協助、離題導回與跨輪延續。臨床試驗環境也可加入「憑證失效時顯示原因」與「無授權跨病人查詢被拒」的合成情境。 [Agent Deployment](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production/tree/main/lesson-4-agentdeployment)
 
 ## 第 5 堂｜問清楚資料落在哪裡
+
+[![Hosted Agent 提供執行、擴展、身分與觀測。Capability Host 設定對話歷史、檔案與向量索引的儲存位置。](/clinical/figures/runtime-and-storage.webp)](/clinical/figures/runtime-and-storage.webp)
 
 **Hosted Agent** 負責執行、擴展、身分與觀測。**Capability Host** 涉及 agent 資料的儲存設定。課程以兩種設定說明差異。
 
