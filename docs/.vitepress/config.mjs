@@ -50,7 +50,24 @@ export default defineConfig({
       '/clinical/': [
         {
           text: '臨床醫師版',
-          items: [{ text: '此版入口', link: '/clinical/' }]
+          items: [
+            { text: '目錄與閱讀路線', link: '/clinical/' },
+            { text: 'OpenAI｜Agent 與工具編排', link: '/clinical/agent-orchestration' },
+            {
+              text: 'DeepLearning.AI × Arize｜Agent 評估',
+              link: '/clinical/agent-evals',
+              collapsed: false,
+              items: [
+                { text: '1. 從 trace 找證據', link: '/clinical/evals-observe' },
+                { text: '2. 把要求寫成測試案例', link: '/clinical/evals-benchmark' },
+                { text: '3. 建立與驗證評分器', link: '/clinical/evals-judges' },
+                { text: '4. 核對動作、順序與結果', link: '/clinical/evals-actions' },
+                { text: '5. 比較版本並持續改進', link: '/clinical/evals-improve' }
+              ]
+            },
+            { text: 'Microsoft｜從原型到上線', link: '/clinical/microsoft-production' },
+            { text: 'Anthropic｜人機團隊', link: '/clinical/human-agent-teams' }
+          ]
         }
       ]
     },

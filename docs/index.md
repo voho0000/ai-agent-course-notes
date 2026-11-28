@@ -11,8 +11,8 @@ hero:
       text: 閱讀開發者版
       link: /developer/
     - theme: alt
-      text: 查看章節目錄
-      link: /developer/#八門主課
+      text: 閱讀臨床醫師版
+      link: /clinical/
 
 features:
   - title: 開發者版
@@ -20,7 +20,7 @@ features:
     linkText: 開啟書目
     link: /developer/
   - title: 臨床醫師版
-    details: 章節正在整理，主題包括臨床工作流程、醫師覆核、評估與院內導入。
-    linkText: 查看此版入口
+    details: 四門課，以診前摘要為例，說明工具編排、品質評估、院內上線和人機分工。
+    linkText: 開啟書目
     link: /clinical/
 ---
