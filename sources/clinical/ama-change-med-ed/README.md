@@ -25,6 +25,6 @@
 - [公開逐字稿](https://edhub.ama-assn.org/steps-forward/video-player/18992111#section-transcript)
 - [治理工具包](https://edhub.ama-assn.org/steps-forward/module/2833560)
 
-## 檔案狀態
+## 原始檔封存
 
-已下載並封存[第 4 單元原始 Resources PDF](ai_for_prognostication_and_treatment_resources_1769788774.99438.pdf)。其餘附件目前可由上表的官方原檔連結回查，PDF 檔案待入庫。
+此資料夾收錄 AMA ChangeMedEd 七個單元的 7 份 Summary 與 7 份 Resources，以及 AMA STEPS Forward 的 [48 頁原始投影片](slides_supp1_1779290491.99553.pdf)。檔案沿用 AMA 的原始檔名，並已逐份核對 PDF 頁數。
