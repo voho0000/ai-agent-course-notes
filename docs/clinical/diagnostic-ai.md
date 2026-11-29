@@ -5,11 +5,11 @@ title: 第 3 單元｜AI 用於診斷
 # 第 3 單元｜AI 用於診斷
 
 **AMA ChangeMedEd × 密西根大學｜The Use of AI in Diagnosis**  
-[系列課程總覽](./ama-ai-health-care.md) · [AMA 原課](https://edhub.ama-assn.org/change-med-ed/interactive/18855607)
+[系列課程總覽](./ama-ai-health-care.md) · [原課、Summary 與 Resources](https://edhub.ama-assn.org/change-med-ed/interactive/18855607#resource)
 
 ## 這一堂在教什麼？
 
-先辨識 AI 能參與診斷的哪些環節。例如在乳房攝影中標記可能異常的區域。接著讀敏感度、特異度和預測值，把研究結果試著用到一個臨床情境。原課也提醒要看外部驗證，了解換到另一間機構時表現是否相近。 [AMA 公開課頁](https://edhub.ama-assn.org/change-med-ed/interactive/18855607)
+先辨識 AI 能參與診斷的哪些環節。例如在乳房攝影中標記可能異常的區域。接著讀敏感度、特異度和預測值，把研究結果試著用到一個臨床情境。課程把診斷視為一個反覆的過程。蒐集病史、理學檢查、檢驗與會診資訊之後形成工作診斷，和病人溝通，再依新結果更新。工具可能只輔助其中一步。 [官方 Summary，第 1 頁](https://edhub.ama-assn.org/change-med-ed/interactive/18855607#resource)
 
 **練習情境。** 門診考慮導入一個在心電圖上標記疑似異常的 AI。廠商說敏感度和特異度都很高。醫師還需要知道會在誰身上用、一天要覆核幾個警示，以及警示出現後由誰確認。下文用自編數字示範怎麼讀報表。
 
@@ -26,7 +26,14 @@ title: 第 3 單元｜AI 用於診斷
 | 敏感度 90% | 在真正有目標疾病的人中，九成亮警示。 | 漏掉的 5 人有什麼共通情境？ |
 | 特異度 90% | 在沒有目標疾病的人中，九成不亮警示。 | 偽警示會帶來多少人工覆核或後續檢查？ |
 | 陽性預測值約 32% | 140 個警示中，45 人有目標疾病。 | 分母對應的是我們打算使用的病人嗎？ |
+| 陰性預測值約 99.4% | 860 個未亮警示的人中，855 人沒有目標疾病。 | 未亮警示者仍有 5 人有病，這些漏判的後果是什麼？ |
 | AUROC | 模型跨閾值區分有病與無病的能力。 | 擬採用的閾值下，兩類錯誤各有多少？ |
+
+## 原課怎麼讀診斷研究？
+
+官方 Summary 的評讀表分三步。先看研究是否可信，包含**參考標準是否獨立、判讀者是否知曉模型結果、受試者是否涵蓋臨床會遇到的疾病範圍**。再看到實際結果與估計精確度。最後問帶回本院時，結果能否重現，並且改變診療行動。 [官方 Summary，第 2 頁](https://edhub.ama-assn.org/change-med-ed/interactive/18855607#resource)
+
+原課的 Resources 同時列出眼底影像模型的開發與驗證，以及初級照護現場的試驗。現場試驗還考慮誰來取像、依什麼標準判定病變、以及失敗時怎麼處理。閱讀時可用 [STARD 報告指引](https://bmjopen.bmj.com/content/6/11/e012799) 對照應交代的資料。 [模型開發與驗證研究](https://jamanetwork.com/journals/jama/fullarticle/2588763) · [初級照護現場試驗](https://www.nature.com/articles/s41746-018-0040-6)
 
 ## 一張表，讀出研究和門診的差異
 

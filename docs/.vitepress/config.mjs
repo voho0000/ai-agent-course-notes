@@ -87,7 +87,13 @@ export default defineConfig({
               link: '/clinical/ama-ai-health-care',
               collapsed: false,
               items: [
-                { text: '3. AI 用於診斷', link: '/clinical/diagnostic-ai' }
+                { text: '1. 醫療 AI 入門', link: '/clinical/ama-ai-introduction' },
+                { text: '2. 醫療 AI 的方法', link: '/clinical/ama-ai-methodologies' },
+                { text: '3. AI 用於診斷', link: '/clinical/diagnostic-ai' },
+                { text: '4. AI 用於預後與治療', link: '/clinical/ama-ai-prognosis' },
+                { text: '5. AI 在醫療系統的實際應用', link: '/clinical/ama-ai-health-system' },
+                { text: '6. 醫療 AI 的倫理與法律考量', link: '/clinical/ama-ai-ethics' },
+                { text: '7. AI 與精準健康', link: '/clinical/ama-ai-precision-health' }
               ]
             },
             { text: 'AMA STEPS Forward｜AI 病歷助理', link: '/clinical/ai-scribe' }

@@ -399,3 +399,77 @@ stack(pilotStages, [
 ], startY: 199, rowHeight: 77, gap: 25, labelWidth: 288)
 pilotStages.footer("每個階段都要有人決定繼續、修正或暫停。")
 try pilotStages.save("clinical-pilot-stages.png")
+
+let modelEvaluation = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+modelEvaluation.header("AMA｜第 1 單元", "一個模型要在哪些資料上受檢？")
+stack(modelEvaluation, [
+    ("訓練資料", "從範例學出模型參數"),
+    ("驗證資料", "調設定、選模型與閾值"),
+    ("測試資料", "模型固定後，估計未見資料表現"),
+    ("外部資料", "換時間、院區或族群再評估")
+], startY: 195, rowHeight: 77, gap: 25)
+modelEvaluation.footer("先確認哪些病人或事件被收進資料，哪些沒有。")
+try modelEvaluation.save("ama-model-evaluation.png")
+
+let learningMethods = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+learningMethods.header("AMA｜第 2 單元", "三種方法，各從什麼學習？")
+stack(learningMethods, [
+    ("監督式", "影像與已有判讀標籤 → 學習預測"),
+    ("非監督式", "只有檢驗與病史 → 找共同特徵"),
+    ("強化學習", "一連串行動與回饋 → 學習策略")
+], labelWidth: 290, connect: false)
+learningMethods.footer("先看資料、標籤和回饋能否代表要回答的臨床問題。")
+try learningMethods.save("ama-learning-methods.png")
+
+let prognosis = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+prognosis.header("AMA｜第 4 單元", "預後分數如何變成可用資訊？")
+stack(prognosis, [
+    ("界定預測", "誰會在什麼期間發生哪種事件？"),
+    ("檢查表現", "風險排名對嗎？預測機率準嗎？"),
+    ("回到照護", "誰需要看分數，接得上什麼行動？")
+], labelWidth: 286)
+prognosis.footer("風險預測、可執行的行動與病人獲益各需要證據。")
+try prognosis.save("ama-prognosis-questions.png")
+
+let learningSystem = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+learningSystem.header("AMA｜第 5 單元", "照護怎麼累積成下一輪證據？")
+stack(learningSystem, [
+    ("日常照護", "找出追蹤預約在哪一步中斷"),
+    ("記下結果", "誰收到了聯絡？有沒有排到？"),
+    ("研究與回饋", "分清是提醒、介面還是流程有問題"),
+    ("回到照護", "修正流程與人員訓練，再追同一指標")
+], startY: 195, rowHeight: 77, gap: 25, labelWidth: 300)
+learningSystem.footer("把病人與第一線團隊的經驗帶回研究與教育。")
+try learningSystem.save("ama-learning-health-system.png")
+
+let ethicsQuestions = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+ethicsQuestions.header("AMA｜第 6 單元", "用四個倫理原則看同一個工具")
+stack(ethicsQuestions, [
+    ("自主", "病人知道什麼？有什麼選擇？"),
+    ("行善", "誰能更早得到需要的照護？"),
+    ("不傷害", "錯誤出現時，誰能發現與處理？"),
+    ("公平", "哪些人可能更常被忽略？")
+], startY: 195, rowHeight: 84, gap: 18, labelWidth: 266, connect: false)
+ethicsQuestions.footer("從資料、模型到工作流程，都可能發生偏差。")
+try ethicsQuestions.save("ama-ethics-questions.png")
+
+let precisionHealth = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+precisionHealth.header("AMA｜第 7 單元", "精準健康的四個 P")
+stack(precisionHealth, [
+    ("預測", "誰可能中斷後續復健？"),
+    ("預防", "現在可以先提供什麼協助？"),
+    ("個人化", "哪種安排適合這位病人？"),
+    ("參與", "病人如何決定目標與偏好的作法？")
+], startY: 195, rowHeight: 84, gap: 18, labelWidth: 270, connect: false)
+precisionHealth.footer("用復健追蹤示意四個面向，並檢查資料缺漏的原因。")
+try precisionHealth.save("ama-precision-4p.png")
+
+let scribeRollout = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+scribeRollout.header("AMA STEPS Forward｜Iowa", "先試用，再整合電子病歷")
+stack(scribeRollout, [
+    ("小規模試用", "約 40 位志願者，每套工具約五週"),
+    ("整合與訓練", "電子病歷整合約四週，啟用日訓練"),
+    ("上線後追蹤", "首次登入、約 30 日及 90 日評估")
+], labelWidth: 303)
+scribeRollout.footer("愛荷華大學醫療體系分享的導入經驗。")
+try scribeRollout.save("steps-iowa-rollout.png")

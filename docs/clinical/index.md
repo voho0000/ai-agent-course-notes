@@ -15,12 +15,12 @@ CMIO 學程從醫療 AI 的基礎及專科應用，走到模型驗證、人機�
 
 ## AMA ChangeMedEd × 密西根大學｜Artificial Intelligence in Health Care
 
-七個單元介紹醫療 AI 的方法與應用，包含診斷、預後、治療與健康系統實務。已整理原課第三單元，從診斷指標讀到本院驗證。 [課程總覽與單元](./ama-ai-health-care.md)
+七個單元皆有獨立圖文筆記。依原課順序，從醫療 AI 入門、方法、診斷和預後，讀到醫療系統應用、倫理與精準健康。 [課程總覽與單元](./ama-ai-health-care.md)
 
 [![AMA 診斷單元的例題。用真陽性和偽陽性算出警示的陽性預測值。](/clinical/figures/diagnostic-alerts.webp)](./diagnostic-ai.md)
 
 ## AMA STEPS Forward｜AI Tools for Documentation
 
-獨立講座。兩位醫師分享環境式 AI 病歷助理的使用經驗、導入流程與實際限制。筆記附公開逐字稿和投影片入口。 [閱讀講座筆記](./ai-scribe.md)
+獨立講座。對照投影片與逐字稿，按兩位醫師的分享順序看試用與上線、神經科草稿錯誤，以及怎麼衡量病歷時間和品質。 [閱讀講座筆記](./ai-scribe.md)
 
 [![病歷助理的延伸覆核題。草稿把待討論的計畫寫成已決定。](/clinical/figures/scribe-draft-review.webp)](./ai-scribe.md)
