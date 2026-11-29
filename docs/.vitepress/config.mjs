@@ -73,10 +73,24 @@ export default defineConfig({
         {
           text: '臨床醫師版',
           items: [
-            { text: '書目與原課入口', link: '/clinical/' },
-            { text: '診斷 AI 與本院驗證', link: '/clinical/diagnostic-ai' },
-            { text: '病歷助理與草稿覆核', link: '/clinical/ai-scribe' },
-            { text: '臨床 AI 導入與監測', link: '/clinical/clinical-ai-pilot' }
+            { text: '課程書目', link: '/clinical/' },
+            {
+              text: '臺灣智慧醫療學校｜醫療 AI 學程',
+              link: '/clinical/taiwan-medical-ai',
+              collapsed: false,
+              items: [
+                { text: '4-9. 打造人機協作系統', link: '/clinical/clinical-ai-pilot' }
+              ]
+            },
+            {
+              text: 'AMA × 密西根大學｜醫療 AI 課程系列',
+              link: '/clinical/ama-ai-health-care',
+              collapsed: false,
+              items: [
+                { text: '3. AI 用於診斷', link: '/clinical/diagnostic-ai' }
+              ]
+            },
+            { text: 'AMA STEPS Forward｜AI 病歷助理', link: '/clinical/ai-scribe' }
           ]
         }
       ]

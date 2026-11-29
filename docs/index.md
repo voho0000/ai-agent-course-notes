@@ -20,7 +20,7 @@ features:
     linkText: 開啟書目
     link: /developer/
   - title: 臨床醫師版
-    details: 從診斷模型驗證、病歷草稿覆核到院內導入，讀醫療 AI 的課程和臨床案例。
+    details: 依臺灣智慧醫療學校、AMA × 密西根大學與 AMA STEPS Forward 的原課閱讀圖文筆記。
     linkText: 開啟書目
     link: /clinical/
 ---

@@ -1,12 +1,17 @@
 ---
-title: 診斷 AI 與本院驗證
+title: 第 3 單元｜AI 用於診斷
 ---
 
-# 診斷 AI｜研究結果適用我的病人嗎？
+# 第 3 單元｜AI 用於診斷
 
-門診考慮引入一個能在心電圖上標記疑似異常的 AI。廠商說敏感度和特異度都很高。醫師還需要知道**會在誰身上用、一天會出現幾個警示，以及警示出現後由誰確認**。這些問題分別要從研究、在地病人與工作流程找答案。
+**AMA ChangeMedEd × 密西根大學｜The Use of AI in Diagnosis**  
+[系列課程總覽](./ama-ai-health-care.md) · [AMA 原課](https://edhub.ama-assn.org/change-med-ed/interactive/18855607)
 
-**對應教材**是 AMA 與密西根大學的「AI 用於診斷」和臺灣智慧醫療學校的 AI-ECG 應用與模型驗證課。下文用自編數字練習讀報表。 [AMA 診斷模組](https://edhub.ama-assn.org/change-med-ed/interactive/18855607) · [臺灣智慧醫療學校 4-2｜醫療中的人工智慧與機器學習](https://smarthealth.mohw.gov.tw/course/d040c9dd-02d9-4bfb-83a1-1e698e7c691f)
+## 這一堂在教什麼？
+
+先辨識 AI 能參與診斷的哪些環節。例如在乳房攝影中標記可能異常的區域。接著讀敏感度、特異度和預測值，把研究結果試著用到一個臨床情境。原課也提醒要看外部驗證，了解換到另一間機構時表現是否相近。 [AMA 公開課頁](https://edhub.ama-assn.org/change-med-ed/interactive/18855607)
+
+**練習情境。** 門診考慮導入一個在心電圖上標記疑似異常的 AI。廠商說敏感度和特異度都很高。醫師還需要知道會在誰身上用、一天要覆核幾個警示，以及警示出現後由誰確認。下文用自編數字示範怎麼讀報表。
 
 ## 換一批病人，警示還是一樣可信嗎？
 
@@ -44,7 +49,7 @@ title: 診斷 AI 與本院驗證
 > **帶進選型會議的一題**  
 > 請用我們預計收案的病人和閾值，列出每 1,000 人的真陽性、偽陽性、偽陰性和無結果人數。說明哪些是實測、哪些是推估，並標出後續要由誰確認警示。
 
-## 原課與延伸閱讀
+## 對照原課與延伸閱讀
 
 - [AMA ChangeMedEd × University of Michigan｜The Use of AI in Diagnosis](https://edhub.ama-assn.org/change-med-ed/interactive/18855607) · [免費系列總覽](https://edhub.ama-assn.org/change-med-ed/pages/artificial-intelligence-health-care-series)
-- [臺灣智慧醫療學校｜醫療 AI 學程](https://smarthealth.mohw.gov.tw/AIHealthcare)。可從 4-2 的 AI-ECG 案例接到 4-5 的驗證與監控、4-6 的偏誤與公平性。修課資格依平台說明。
+- [臺灣智慧醫療學校 4-2｜醫療中的人工智慧與機器學習](https://smarthealth.mohw.gov.tw/course/d040c9dd-02d9-4bfb-83a1-1e698e7c691f)。延伸閱讀 AI-ECG 的案例。

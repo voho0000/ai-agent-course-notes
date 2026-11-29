@@ -4,11 +4,11 @@
 
 新編筆記位於 [docs/clinical](../../docs/clinical)。以下採用公開課綱、講座、逐字稿和原始研究。登入後的教材依課程平台權限開啟。來源索引保留講義下載入口與可回查位置。
 
-| 筆記 | 原始教材和回查位置 |
+| 課程與筆記 | 原教材與延伸閱讀 |
 | --- | --- |
-| [診斷 AI 與本院驗證](../../docs/clinical/diagnostic-ai.md) | [臺灣智慧醫療學校醫療 AI 學程](https://smarthealth.mohw.gov.tw/AIHealthcare) 的 4-2、4-5、4-6 · [AMA 診斷 AI 模組](https://edhub.ama-assn.org/change-med-ed/interactive/18855607) 的學習目標、公開正文與 Resources · [Stanford 臨床 AI 課綱](https://med.stanford.edu/ai-in-meded/resources-and-tools.html) |
-| [AI 病歷助理與草稿覆核](../../docs/clinical/ai-scribe.md) | [AMA STEPS Forward 講座](https://edhub.ama-assn.org/steps-forward/video-player/18992111) 的 Video Transcript 與 Resources → Slides · [JAMIA 原始研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11756633/) |
-| [臨床 AI 導入與持續監測](../../docs/clinical/clinical-ai-pilot.md) | [臺灣智慧醫療學校醫療 AI 學程](https://smarthealth.mohw.gov.tw/AIHealthcare) 的 4-7、4-9、4-10、4-12 · [Duke Health 模板與評估流程](https://healthaigovernance.duke.edu/abcds-oversight/abcds-oversight-process) · [DECIDE-AI 原文](https://www.bmj.com/content/377/bmj-2022-070904) |
+| [臺灣智慧醫療學校｜醫療 AI 學程](../../docs/clinical/taiwan-medical-ai.md) | [官方學程](https://smarthealth.mohw.gov.tw/AIHealthcare) · [4-9 公開課綱](https://smarthealth.mohw.gov.tw/course/37fdf6a6-371e-41a6-a955-6305df962303) · [Duke Health 評估模板](https://healthaigovernance.duke.edu/abcds-oversight/abcds-oversight-process) · [DECIDE-AI 原文](https://www.bmj.com/content/377/bmj-2022-070904) |
+| [AMA ChangeMedEd × 密西根大學｜Artificial Intelligence in Health Care](../../docs/clinical/ama-ai-health-care.md) | [官方系列](https://edhub.ama-assn.org/change-med-ed/pages/artificial-intelligence-health-care-series) · [第 3 單元 AI 用於診斷](https://edhub.ama-assn.org/change-med-ed/interactive/18855607) 的公開正文、學習目標與 Resources · [Stanford 臨床 AI 課綱](https://med.stanford.edu/ai-in-meded/resources-and-tools.html) |
+| [AMA STEPS Forward｜AI Tools for Documentation](../../docs/clinical/ai-scribe.md) | [公開講座](https://edhub.ama-assn.org/steps-forward/video-player/18992111) 的 Video Transcript 與 Resources → Slides · [JAMIA 原始研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11756633/) |
 
 圖與練習案例為筆記自編，診斷圖的數字為教學假設。
 

@@ -1,12 +1,23 @@
 ---
-title: 臨床 AI 導入與持續監測
+title: 4-9｜打造人機協作系統
 ---
 
-# 臨床 AI 導入｜科部怎麼決定繼續、修正或暫停？
+# 4-9｜打造人機協作系統，而非僅建立 AI 模型
+
+**臺灣智慧醫療學校｜醫療 AI 學程 · 講師 Leo Celi**  
+[學程總覽](./taiwan-medical-ai.md) · [4-9 公開課綱](https://smarthealth.mohw.gov.tw/course/37fdf6a6-371e-41a6-a955-6305df962303)
+
+## 這一堂在教什麼？
+
+- 把模型放回工作流程。交代誰會看到結果、怎麼行動，以及人和系統各自負責什麼。
+- 納入不同病人族群，並追蹤資料及使用情境的變化，以便發現偏差或表現下滑。
+- 規劃本院評估、使用者訓練與多層安全措施。醫師覆核是其中一環，先在流程設計時就處理常見的失敗方式。 [原課學習目標與大綱](https://smarthealth.mohw.gov.tw/course/37fdf6a6-371e-41a6-a955-6305df962303)
+
+## 筆記練習｜評估住院出院追蹤提醒
 
 科部想在住院工作清單加一個出院追蹤提醒。模型已在回溯資料跑過，臨床團隊還要決定**提醒送給誰、何時看得到，以及同一位病人一直出現時誰負責處理**。這篇筆記用四個階段說明各自要收集的證據，以及誰來決定繼續試用。
 
-本篇對應臺灣智慧醫療學校的 4-9 人機協作、4-10 電子病歷流程整合、4-12 導入與影響評估，並用 Duke Health 的公開治理流程和 DECIDE-AI 整理試行實務。出院提醒是自編案例。 [臺灣智慧醫療學校｜醫療 AI 學程](https://smarthealth.mohw.gov.tw/AIHealthcare) · [Duke Health｜ABCDS 評估流程](https://healthaigovernance.duke.edu/abcds-oversight/abcds-oversight-process)
+以下為筆記自編案例。用 Duke Health 的公開治理流程與 DECIDE-AI 拆解試行方式。 [Duke Health｜ABCDS 評估流程](https://healthaigovernance.duke.edu/abcds-oversight/abcds-oversight-process)
 
 ## 導入之前，先把用途寫成一個動作
 
