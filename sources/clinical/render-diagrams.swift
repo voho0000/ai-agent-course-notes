@@ -246,24 +246,27 @@ delegation.footer("模型、指示或工具改版後，用先前通過的工作�
 try delegation.save("gradual-delegation.png")
 
 let trace = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
-trace.header("Agent 評估｜模組 1", "一條 trace 記錄了哪些步驟？")
-trace.box(64, 316, 345, 149, fill: trace.tint)
-trace.text("一次任務", 90, 340, 289, size: 43, weight: .bold, fill: trace.accent)
-trace.text("用同一個 trace ID 串連", 90, 409, 295, size: 25)
-trace.line([trace.point(410, 390), trace.point(477, 390)], fill: trace.accent)
-trace.line([trace.point(477, 251), trace.point(477, 529)], fill: trace.accent)
-for (i, row) in [
-    ("Model span", "收到請求並提出工具呼叫"),
-    ("Tool span", "記下查詢範圍、狀態與輸出"),
-    ("Model span", "讀取工具結果並產生回答")
+trace.header("Agent 評估｜一筆示意執行紀錄", "AI 真的查到外院用藥了嗎？")
+trace.box(64, 194, 1112, 419, fill: trace.tint)
+trace.text("這一次請求的整筆紀錄（trace）", 90, 210, 1058, size: 36,
+           weight: .semibold, fill: trace.accent)
+for (index, step) in [
+    ("1  模型決定", "請查最近的外院用藥。"),
+    ("2  工具回傳", "查詢逾時，未收到資料。"),
+    ("3  模型回答", "外院沒有用藥紀錄。")
 ].enumerated() {
-    let y = CGFloat(201 + i * 139)
-    trace.arrow(478, y + 50, 532, y + 50)
-    trace.box(547, y, 629, 100, fill: white, border: lineColor)
-    trace.text(row.0, 572, y + 12, 580, size: 33, weight: .semibold, fill: trace.accent)
-    trace.text(row.1, 572, y + 54, 580, size: 29)
+    let y = CGFloat(270 + index * 111)
+    let failed = index == 2
+    trace.box(90, y, 1060, 83, fill: failed ? 0xF9E9E3 : white)
+    trace.text(step.0, 111, y + 18, 296, size: 37, weight: .semibold,
+               fill: failed ? 0x923F36 : trace.accent)
+    trace.text(step.1, 415, y + 17, 707, size: 37,
+               weight: failed ? .semibold : .regular)
+    if index < 2 {
+        trace.arrow(613, y + 87, 613, y + 105)
+    }
 }
-trace.footer("遇到步驟沒有紀錄，先確認該操作有被追蹤。")
+trace.footer("每列是一個被記下來的步驟（span）。第 3 步誤解了第 2 步。")
 try trace.save("trace-spans.png")
 
 let benchmark = Diagram(accent: 0x31588A, tint: 0xE8EFFA)

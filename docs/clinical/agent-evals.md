@@ -4,11 +4,9 @@ title: DeepLearning.AI × Arize｜Agent 評估
 
 # DeepLearning.AI × Arize｜評估與改進 Agent
 
+AI 說「外院沒有用藥紀錄」，查詢工具卻回「逾時」。如果只讀答案，很難看出這個錯誤。這門課教你**回頭找出錯的步驟，再把那筆失敗留成下次能重跑的測試**。
+
 [![從執行紀錄觀察錯誤，把要求寫成測試基準，用經驗證的評分方法比較版本，再把新失敗加回案例集。](/clinical/figures/evaluation-cycle.webp)](/clinical/figures/evaluation-cycle.webp)
-
-假設摘要寫著「外院沒有用藥紀錄」，但查詢工具實際上逾時了。句子通順，病歷也成功打開，真正的問題在於系統錯把**資料未取得**解讀成**紀錄不存在**。評估 agent 要回答實際發生了什麼，以及下次怎麼早一點發現。
-
-課程用了 Northwind 服飾客服與收容所志工配對兩個案例。Northwind 在第三模組提供商品目錄協助，後續模組擴充到訂單與退款，因此兩個版本的允許動作不同。本章依五個模組的 28 段影片與可讀的 tracing 教材整理。實作 Lab、計分 Lab 與完整測驗由課程平台提供，需依課程權限開啟。 [課程介紹](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications) · [課程學習站](https://learn.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)
 
 ## 五個模組
 
@@ -29,3 +27,7 @@ title: DeepLearning.AI × Arize｜Agent 評估
 5. **回到現場。** 把新出現的失敗案例納入測試。因測試集可能特意收錄難例，基準分數與真實使用中的錯誤率要各自追蹤。
 
 :::
+
+## 對照原課
+
+原課使用 Northwind 服飾客服與收容所志工配對。Northwind 從商品目錄擴充到訂單與退款，各模組的允許動作會變。筆記依五個模組的影片與執行紀錄教材整理。 [課程介紹](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications) · [課程學習站](https://learn.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)
