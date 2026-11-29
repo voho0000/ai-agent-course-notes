@@ -235,6 +235,16 @@ for (x, heading, subtitle, bullets) in [
 storage.footer("另外核對模型請求、日誌及外部工具會接觸哪些資料。")
 try storage.save("runtime-and-storage.png")
 
+let sharedAgentContext = Diagram(accent: 0x884C36, tint: 0xF5E8DD)
+sharedAgentContext.header("Anthropic｜第 2 堂", "Agent 怎麼知道該用哪一版？")
+stack(sharedAgentContext, [
+    ("獨立身分", "能讀核可清單，能寫待更新報告"),
+    ("共享記憶", "記得每週要檢查文件版本"),
+    ("當前脈絡", "最新決議是 v2 生效、v1 停用")
+], labelWidth: 305, connect: false)
+sharedAgentContext.footer("有版本衝突時，附上兩筆來源，請文件管理人確認。")
+try sharedAgentContext.save("shared-agent-context.png")
+
 let delegation = Diagram(accent: 0x884C36, tint: 0xF5E8DD)
 delegation.header("Anthropic｜逐步委派", "一項工作怎樣才值得擴大委派？")
 stack(delegation, [
@@ -348,3 +358,44 @@ stack(taskLifecycle, [
 ], startY: 199, rowHeight: 77, gap: 25, labelWidth: 288)
 taskLifecycle.footer("逾時時，若已收到任務 ID，先查看原任務。")
 try taskLifecycle.save("a2a-task-lifecycle.png")
+
+let diagnosticResults = Diagram(accent: 0x31588A, tint: 0xE8EFFA)
+diagnosticResults.header("臨床醫師版｜診斷 AI", "140 個警示，有幾個是真的？")
+for (index, group) in [
+    ("50 人有目標疾病", "45 人亮警示", "5 人沒有警示"),
+    ("950 人無目標疾病", "95 人亮警示", "855 人沒有警示")
+].enumerated() {
+    let y = CGFloat(205 + index * 128)
+    diagnosticResults.box(64, y, 1112, 108, fill: white, border: lineColor)
+    diagnosticResults.text(group.0, 88, y + 32, 390, size: 37, weight: .semibold)
+    diagnosticResults.box(480, y + 14, 308, 80, fill: diagnosticResults.tint)
+    diagnosticResults.text(group.1, 505, y + 34, 260, size: 34, weight: .semibold,
+                           fill: diagnosticResults.accent)
+    diagnosticResults.text(group.2, 827, y + 34, 325, size: 34)
+}
+diagnosticResults.box(64, 478, 1112, 101, fill: diagnosticResults.accent)
+diagnosticResults.text("陽性預測值  45 ÷ (45 + 95) ≈ 32%", 89, 504, 1062,
+                       size: 40, weight: .semibold, fill: white)
+diagnosticResults.footer("教學假設：1,000 人，盛行率 5%，敏感度與特異度均為 90%。")
+try diagnosticResults.save("diagnostic-alerts.png")
+
+let noteReview = Diagram(accent: 0x14645C, tint: 0xE4F1EA)
+noteReview.header("臨床醫師版｜AI 病歷助理", "草稿把「可能」寫成「確定」")
+stack(noteReview, [
+    ("診間真正說法", "「是否改藥，等檢驗結果再討論。」"),
+    ("AI 草稿", "「已決定調整藥物。」"),
+    ("醫師覆核", "把計畫改回待決，對照實際醫囑")
+], labelWidth: 326)
+noteReview.footer("檢查計畫語氣、執行狀態、藥物與誰說了什麼。")
+try noteReview.save("scribe-draft-review.png")
+
+let pilotStages = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+pilotStages.header("臨床醫師版｜導入與監測", "有哪些證據，才進到下一步？")
+stack(pilotStages, [
+    ("定義用途", "誰在哪一步看結果？接著可以做什麼？"),
+    ("本院測試", "輸入取得率、錯誤分布、警示量"),
+    ("小規模試行", "看實際反應、重工與近失事件"),
+    ("持續監測", "追分母與版本，訂暫停及重測條件")
+], startY: 199, rowHeight: 77, gap: 25, labelWidth: 288)
+pilotStages.footer("每個階段都要有人決定繼續、修正或暫停。")
+try pilotStages.save("clinical-pilot-stages.png")

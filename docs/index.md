@@ -5,7 +5,7 @@ title: 首頁
 hero:
   name: AI Agent 課程筆記
   text: 從課程到實作
-  tagline: 依公開課程整理的繁體中文筆記。查工具、讀架構，也能沿著目錄從頭讀完。
+  tagline: 依公開課程整理的繁體中文圖文筆記，分為 Agent 開發和醫療 AI 臨床實務。
   actions:
     - theme: brand
       text: 閱讀開發者版
@@ -16,11 +16,11 @@ hero:
 
 features:
   - title: 開發者版
-    details: 12 篇筆記，涵蓋 Agent SDK、工具與工作流程、評估、雲端部署及開發自動化。
+    details: 九門主課與四項補充教材，涵蓋 Agent 編排、評估、部署和人機團隊。
     linkText: 開啟書目
     link: /developer/
   - title: 臨床醫師版
-    details: 四門課分別解答工具怎麼編排、品質怎麼驗證、服務怎麼上線，以及臨床團隊怎麼和 agent 分工。
+    details: 從診斷模型驗證、病歷草稿覆核到院內導入，讀醫療 AI 的課程和臨床案例。
     linkText: 開啟書目
     link: /clinical/
 ---

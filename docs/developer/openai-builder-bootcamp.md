@@ -10,6 +10,14 @@
 
 以課堂客服情境來看，查訂單和取消訂單都可以是工具，但前者是查詢，後者會改變外部系統的狀態。即使都用同一個聊天窗，這兩種操作也有不同的核准、失敗和重試規則。臨床上可比照區分讀取病歷、產生草稿、寫回系統和簽署。這組類比是臨床延伸，投影片示範採用的是客服案例。
 
+[![依工作決定型態。文字回答用聊天，已知步驟用固定流程，下一步取決於工具結果時可用 agent。](/clinical/figures/orchestration-paths.webp)](/clinical/figures/orchestration-paths.webp)
+
+| 型態 | 誰決定下一步 | 臨床延伸 |
+| --- | --- | --- |
+| Chatbot | 模型生成文字 | 依一段已提供的衛教內容回答問題 |
+| 固定工作流程 | 程式安排順序、分支和停止條件 | 讀取既定時間範圍、整理單位後繪製檢驗趨勢 |
+| Agent | 模型在允許的範圍選工具，讀取結果後決定是否繼續 | 醫師追問某項結果的來源，系統依比對結果選擇再查、說明缺漏或交回醫師 |
+
 ### 模型和架構需分開選
 
 課堂用 Sol、Terra、Luna 比較高複雜度判斷、平衡品質與成本、高流量處理的需求。第 13 頁把模型分別放在客服案例的規劃、政策檢查及決策等環節。其重點是同一條流程可以依步驟分配模型，並以該步驟的結果做評估。課堂展示的模型配置是對應當時範例，不等同於目前的選型建議。
@@ -83,6 +91,8 @@ PTC 的原圖依序呈現模型產生 JavaScript、程式要求工具、遇到�
 [第 15 頁 · 參考架構原圖](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=15) · [第 16 頁 · 應用程式與 SDK 分工原圖](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=16) · [第 18 頁 · 無 SDK 路徑](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=18) · [第 19 頁 · 採用 SDK 的路徑](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=19) · [第 20 頁 · API／SDK 比較](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=20) · [第 21 頁 · 長任務能力](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=21)
 
 ## 4. 工具是一份介面契約
+
+[![模型先提出工具請求，由應用程式驗證參數、權限和人工核准，再執行並回傳結果。](/clinical/figures/tool-call-boundary.webp)](/clinical/figures/tool-call-boundary.webp)
 
 工具至少需要清楚的輸入、輸出、授權範圍、驗證與錯誤行為。若工具回傳一段自然語言，例如「找不到資料」，模型很難區分系統查詢失敗、沒有權限和確實查無。若工具能明確回傳日期、來源和狀態，就能讓下一步依實際情況處理。
 

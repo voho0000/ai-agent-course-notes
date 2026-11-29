@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'zh-Hant',
   title: 'AI Agent 課程筆記',
-  description: 'AI agent 課程的繁體中文閱讀筆記，涵蓋工具、編排、評估和部署。',
+  description: 'AI agent 課程的繁體中文閱讀筆記，涵蓋 Agent 開發與醫療 AI 的臨床評估、使用和導入。',
   base: process.env.BOOK_BASE || '/ai-agent-course-notes/',
   lastUpdated: true,
   markdown: { toc: { level: [2, 3] } },
@@ -22,16 +22,41 @@ export default defineConfig({
           ]
         },
         {
-          text: '八門主課',
+          text: '九門主課',
           items: [
             { text: 'Claude Platform 101', link: '/developer/claude-platform' },
             { text: 'OpenAI Builder Bootcamp', link: '/developer/openai-builder-bootcamp' },
             { text: 'Google × Kaggle 五日課', link: '/developer/google-kaggle' },
-            { text: 'Microsoft Zero to Production', link: '/developer/microsoft-foundry' },
-            { text: 'DeepLearning.AI × Arize', link: '/developer/agent-evals' },
+            {
+              text: 'Microsoft｜從原型到上線',
+              link: '/developer/microsoft-foundry',
+              collapsed: false,
+              items: [
+                { text: '1. 設計任務與驗收', link: '/developer/microsoft-design' },
+                { text: '2. 實作角色與交接', link: '/developer/microsoft-development' },
+                { text: '3. 評估與追蹤', link: '/developer/microsoft-evaluations' },
+                { text: '4. 部署與上線測試', link: '/developer/microsoft-deployment' },
+                { text: '5. 執行環境與資料治理', link: '/developer/microsoft-hosted-governance' },
+                { text: '6. Toolbox 權限與版本', link: '/developer/microsoft-toolbox' },
+                { text: '7. A2A 與跨服務委派', link: '/developer/microsoft-a2a' }
+              ]
+            },
+            {
+              text: 'DeepLearning.AI × Arize｜Agent 評估',
+              link: '/developer/agent-evals',
+              collapsed: false,
+              items: [
+                { text: '1. 從 trace 找證據', link: '/developer/evals-observe' },
+                { text: '2. 把要求寫成測試案例', link: '/developer/evals-benchmark' },
+                { text: '3. 建立與驗證評分器', link: '/developer/evals-judges' },
+                { text: '4. 核對動作、順序與結果', link: '/developer/evals-actions' },
+                { text: '5. 比較版本並持續改進', link: '/developer/evals-improve' }
+              ]
+            },
             { text: 'DeepLearning.AI × LangChain', link: '/developer/loop-engineering' },
             { text: 'AWS AgentCore Jam', link: '/developer/aws-agentcore' },
-            { text: 'Stanford Online Agentic AI', link: '/developer/stanford-agentic-ai' }
+            { text: 'Stanford Online Agentic AI', link: '/developer/stanford-agentic-ai' },
+            { text: 'Anthropic｜建立人機團隊', link: '/developer/human-agent-teams' }
           ]
         },
         {
@@ -48,22 +73,10 @@ export default defineConfig({
         {
           text: '臨床醫師版',
           items: [
-            { text: '四門課總覽', link: '/clinical/' },
-            { text: 'OpenAI｜Agent 與工具編排', link: '/clinical/agent-orchestration' },
-            {
-              text: 'DeepLearning.AI × Arize｜Agent 評估',
-              link: '/clinical/agent-evals',
-              collapsed: false,
-              items: [
-                { text: '1. 從 trace 找證據', link: '/clinical/evals-observe' },
-                { text: '2. 把要求寫成測試案例', link: '/clinical/evals-benchmark' },
-                { text: '3. 建立與驗證評分器', link: '/clinical/evals-judges' },
-                { text: '4. 核對動作、順序與結果', link: '/clinical/evals-actions' },
-                { text: '5. 比較版本並持續改進', link: '/clinical/evals-improve' }
-              ]
-            },
-            { text: 'Microsoft｜從原型到上線', link: '/clinical/microsoft-production' },
-            { text: 'Anthropic｜人機團隊', link: '/clinical/human-agent-teams' }
+            { text: '書目與原課入口', link: '/clinical/' },
+            { text: '診斷 AI 與本院驗證', link: '/clinical/diagnostic-ai' },
+            { text: '病歷助理與草稿覆核', link: '/clinical/ai-scribe' },
+            { text: '臨床 AI 導入與監測', link: '/clinical/clinical-ai-pilot' }
           ]
         }
       ]
