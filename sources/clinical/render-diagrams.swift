@@ -317,3 +317,34 @@ stack(regression, [
 ], labelWidth: 374)
 regression.footer("預先設定接受門檻，也檢查工具次數、成本和延遲。")
 try regression.save("version-comparison.png")
+
+let toolboxVersions = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+toolboxVersions.header("Microsoft｜第 6 堂", "Toolbox 有兩種入口")
+for (x, title, endpoint, before, after) in [
+    (CGFloat(64), "正式助理", "Consumer 入口", "切換前  →  v1", "切換後  →  v2"),
+    (CGFloat(638), "測試助理", "Developer 入口（指定 v2）", "切換前  →  v2", "切換後  →  v2")
+] {
+    toolboxVersions.box(x, 198, 538, 288, fill: white, border: lineColor)
+    toolboxVersions.text(title, x + 26, 218, 486, size: 41, weight: .bold, fill: toolboxVersions.accent)
+    toolboxVersions.text(endpoint, x + 26, 279, 486, size: 31)
+    toolboxVersions.box(x + 21, 338, 496, 115, radius: 12, fill: toolboxVersions.tint)
+    toolboxVersions.text(before, x + 45, 350, 444, size: 31)
+    toolboxVersions.text(after, x + 45, 397, 444, size: 31, weight: .semibold)
+}
+toolboxVersions.arrow(620, 492, 620, 509)
+toolboxVersions.box(64, 520, 1112, 72, fill: toolboxVersions.accent)
+toolboxVersions.text("驗收 v2 通過後，才將預設版本從 v1 切到 v2。", 90, 534, 1060,
+                     size: 35, weight: .semibold, fill: white)
+toolboxVersions.footer("同一個正式入口，依 Toolbox 的預設設定取得工具版本。")
+try toolboxVersions.save("toolbox-versions.png")
+
+let taskLifecycle = Diagram(accent: 0x654D83, tint: 0xEDE8F5)
+taskLifecycle.header("Microsoft｜第 7 堂", "把一份報告交給遠端助理")
+stack(taskLifecycle, [
+    ("讀能力卡", "遠端助理能做欄位缺漏報告嗎？"),
+    ("送出任務", "交付資料集識別、日期及報告要求"),
+    ("追蹤狀態", "若收到任務 ID，用它查進度"),
+    ("接回產物", "完成就拿報告，失敗就看原因")
+], startY: 199, rowHeight: 77, gap: 25, labelWidth: 288)
+taskLifecycle.footer("逾時時，若已收到任務 ID，先查看原任務。")
+try taskLifecycle.save("a2a-task-lifecycle.png")
