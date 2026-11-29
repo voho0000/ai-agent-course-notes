@@ -27,4 +27,4 @@
 
 ## 檔案狀態
 
-官方 PDF 已透過瀏覽器查閱。此索引存放原始附件的連結。PDF 檔案待存入此資料夾。
+已下載並封存[第 4 單元原始 Resources PDF](ai_for_prognostication_and_treatment_resources_1769788774.99438.pdf)。其餘附件目前可由上表的官方原檔連結回查，PDF 檔案待入庫。
