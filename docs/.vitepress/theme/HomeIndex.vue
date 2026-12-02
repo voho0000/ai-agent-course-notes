@@ -30,6 +30,8 @@ onMounted(() => {
 })
 watch(view, (v) => {
   try { localStorage.setItem(KEY, v) } catch {}
+  // 切到依課程時清掉主題錨點，重新整理才會停在依課程
+  if (v === 'course' && location.hash) history.replaceState(null, '', location.pathname + location.search)
 })
 // 從課程列的主題標籤跳到主題區塊：先切回依主題，面板顯示後再捲動
 async function goTheme(id) {
