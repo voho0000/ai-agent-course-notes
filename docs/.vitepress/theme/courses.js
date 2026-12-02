@@ -156,13 +156,14 @@ export const themes = [
   }
 ]
 
+// 課程總覽頁：該課出現過的所有主題（與首頁「依課程」相同）；單堂頁：直接連到該堂的主題。
+export const themesOfCourse = (no) => themes.filter((t) => t.items.some((i) => i.no === no))
+
 export function themesFor(relativePath) {
   const path = strip('/' + relativePath.replace(/\.md$/, ''))
   const hit = findCourse(relativePath)
-  return themes.filter((t) =>
-    t.items.some((i) => i.link === path) ||
-    (hit && !hit.course.match?.some((m) => path.startsWith(m)) && t.items.some((i) => i.no === hit.course.no && i.link === hit.course.link))
-  )
+  if (hit && path === hit.course.link) return themesOfCourse(hit.course.no)
+  return themes.filter((t) => t.items.some((i) => i.link === path))
 }
 
 export function courseTitle(no) {

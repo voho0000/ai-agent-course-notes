@@ -1,12 +1,11 @@
 <script setup>
 import { nextTick, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
-import { editions, themes, courseTitle } from './courses.js'
+import { editions, themes, courseTitle, themesOfCourse } from './courses.js'
 
 const byEdition = editions.map((ed) => ({ ...ed, themes: themes.filter((t) => t.edition === ed.key) }))
 const tint = (t) => ({ '--c-l': t.color, '--c-d': t.dark })
 const total = editions.reduce((n, e) => n + e.courses.length, 0)
-const themesOf = (no) => themes.filter((t) => t.items.some((i) => i.no === no))
 
 const tabs = [
   { key: 'theme', label: '依主題' },
@@ -96,7 +95,7 @@ async function goTheme(id) {
               </span>
             </a>
             <span class="chips">
-              <a v-for="t in themesOf(c.no)" :key="t.id" :href="`#${t.id}`" :style="tint(t)" @click.prevent="goTheme(t.id)">{{ t.short }}</a>
+              <a v-for="t in themesOfCourse(c.no)" :key="t.id" :href="`#${t.id}`" :style="tint(t)" @click.prevent="goTheme(t.id)">{{ t.short }}</a>
             </span>
           </li>
         </ol>
