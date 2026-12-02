@@ -1,0 +1,96 @@
+/* 臨床手冊 thumb-index：每個主題一個色標，外框用色標分區，閱讀欄保持安靜 */
+:root {
+  --vp-c-bg: #f6f7f5;
+  --vp-c-bg-alt: #eceeeb;
+  --vp-c-bg-soft: #e8ebe7;
+  --vp-c-text-1: #1a2220;
+  --vp-c-text-2: #4c5754;
+  --vp-c-divider: #d6dad5;
+  --vp-c-brand-1: #12685e;
+  --vp-c-brand-2: #0f5e54;
+  --vp-c-brand-3: #0d554d;
+  --vp-c-brand-soft: rgba(18, 104, 94, 0.14);
+}
+html.dark {
+  --vp-c-bg: #151a19;
+  --vp-c-bg-alt: #101413;
+  --vp-c-bg-soft: #1d2423;
+  --vp-c-text-1: #e6ebe9;
+  --vp-c-text-2: #a9b4b1;
+  --vp-c-divider: #2c3533;
+  --vp-c-brand-1: #7fd0bd;
+  --vp-c-brand-2: #95dcc9;
+  --vp-c-brand-3: #aee6d7;
+  --vp-c-brand-soft: rgba(127, 208, 189, 0.16);
+}
+
+/* 首頁：主題色標分區 */
+.a-head { max-width: 40em; padding-bottom: 32px; }
+.a-head h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+.a-head p { margin-top: 16px; font-size: 1.125rem; line-height: 1.8; color: var(--vp-c-text-2); }
+.a-ed { margin-top: 40px; }
+.a-ed-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 14px; border-bottom: 2px solid var(--vp-c-text-1); }
+.a-ed-head h2 { font-size: 1.5rem; font-weight: 800; }
+.a-jump { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.a-jump a { background: var(--c); color: var(--on-c); font-size: .85rem; font-weight: 700; padding: 3px 10px; border-radius: 0 5px 5px 0; transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
+.a-jump a:hover { transform: translateY(-2px); }
+.a-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px 32px; margin-top: 28px; }
+.a-block { border-top: 6px solid var(--c); padding-top: 14px; }
+.a-block h3 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; margin: 0; }
+.a-block .tab { background: var(--c); color: var(--on-c); font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 0 4px 4px 0; }
+.home .desc { margin: 8px 0 10px; font-size: .925rem; line-height: 1.7; color: var(--vp-c-text-2); }
+.a-block ul { list-style: none; margin: 0; padding: 0; }
+.a-block li a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--vp-c-divider); transition: background-color .2s; }
+.a-block li a:hover { background: var(--vp-c-bg-soft); }
+.a-block li a:hover .lbl { color: var(--c); }
+.home .no { font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--vp-c-text-2); border: 1px solid var(--vp-c-divider); border-radius: 4px; text-align: center; padding: 0 2px; }
+.home .lbl { font-weight: 600; line-height: 1.5; }
+
+/* 章頁：課號與所屬主題 */
+.docmark { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--vp-c-divider); font-size: .85rem; }
+.docmark a { text-decoration: none; font-weight: 700; }
+.docmark .course { background: var(--vp-c-text-1); color: var(--vp-c-bg); padding: 2px 9px; border-radius: 0 4px 4px 0; font-variant-numeric: tabular-nums; }
+.docmark .theme { background: var(--c); color: var(--on-c); padding: 2px 10px; border-radius: 0 4px 4px 0; }
+.docmark .theme:hover { filter: brightness(1.1); }
+.vp-doc h1 { font-size: 2rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 800; }
+.vp-doc h2 { border-top: 0; margin-top: 56px; padding-top: 0; font-size: 1.4rem; }
+.vp-doc h2::before { content: ""; display: block; width: 2.5rem; height: 6px; margin-bottom: 14px; background: var(--vp-c-brand-1); border-radius: 0 3px 3px 0; }
+
+/* 速查表 */
+.vp-doc table { border-collapse: collapse; display: table; width: 100%; }
+.vp-doc tr { background: transparent; border-top: 1px solid var(--vp-c-divider); }
+.vp-doc th { background: var(--vp-c-text-1); color: var(--vp-c-bg); border: 0; font-weight: 700; }
+.vp-doc td { border: 0; border-bottom: 1px solid var(--vp-c-divider); }
+.vp-doc tr:nth-child(2n) { background: var(--vp-c-bg-soft); }
+
+/* 右緣主題索引：直排短名 */
+@media (min-width: 1280px) {
+  .VPContent.has-sidebar { padding-right: 40px; }
+  .thumb-index { display: flex; flex-direction: column; gap: 4px; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 20; }
+  .thumb-index a { writing-mode: vertical-rl; width: 30px; padding: 10px 0 10px 7px; background: var(--c); color: var(--on-c); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-decoration: none; border-radius: 6px 0 0 6px; opacity: .5; transition: width .25s cubic-bezier(.16, 1, .3, 1), opacity .2s; }
+  .thumb-index a:hover { opacity: .9; width: 36px; }
+  .thumb-index a.on { opacity: 1; width: 40px; }
+}
+
+/* 首頁分頁：依主題／依課程 */
+.a-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--vp-c-text-1); }
+.a-tabs button { padding: 8px 18px; font-size: 1rem; font-weight: 700; color: var(--vp-c-text-2); border-radius: 6px 6px 0 0; transition: color .2s, background-color .2s; }
+.a-tabs button:hover { color: var(--vp-c-text-1); }
+.a-tabs button[aria-selected="true"] { background: var(--vp-c-text-1); color: var(--vp-c-bg); }
+.a-tabs ~ [role=tabpanel] > .a-ed:first-child { margin-top: 32px; }
+.a-ed-head .a-summary { flex: 1 1 20em; font-size: .925rem; color: var(--vp-c-text-2); line-height: 1.7; }
+
+/* 依課程 */
+.a-courses { list-style: none; margin: 16px 0 0; padding: 0; }
+.a-courses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 20px; padding: 12px 4px; border-bottom: 1px solid var(--vp-c-divider); }
+.a-course { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.a-course .body { display: flex; flex-direction: column; gap: 2px; }
+.a-course .use { font-size: .875rem; line-height: 1.6; color: var(--vp-c-text-2); }
+.a-course:hover .lbl { color: var(--vp-c-brand-1); }
+.a-courses .extra { margin-left: 8px; font-size: .72rem; font-weight: 700; color: var(--vp-c-text-2); border: 1px solid var(--vp-c-divider); border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
+.a-courses .chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 22rem; }
+.a-courses .chips a { background: var(--c); color: var(--on-c); font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 0 4px 4px 0; }
+@media (max-width: 640px) {
+  .a-courses li { grid-template-columns: 1fr; }
+  .a-courses .chips { justify-content: flex-start; padding-left: calc(2.4rem + 12px); max-width: none; }
+}
