@@ -14,6 +14,13 @@ const tabs = [
 const view = ref('theme')
 const KEY = 'home-view'
 
+// 方向鍵切換分頁，焦點跟著移到新選取的分頁（等 DOM 更新後再移）
+async function switchTab(e) {
+  view.value = view.value === 'theme' ? 'course' : 'theme'
+  await nextTick()
+  e.target.parentElement.querySelector(`#tab-${view.value}`)?.focus()
+}
+
 onMounted(() => {
   const id = location.hash.slice(1)
   if (id && themes.some((t) => t.id === id)) return // 從章節頁的主題標籤跳回來
@@ -50,7 +57,7 @@ async function goTheme(id) {
         :aria-controls="`panel-${t.key}`"
         :tabindex="view === t.key ? 0 : -1"
         @click="view = t.key"
-        @keydown.right.left.prevent="view = view === 'theme' ? 'course' : 'theme'; $event.target.parentElement.querySelector('[aria-selected=true]')?.focus()"
+        @keydown.right.left.prevent="switchTab"
       >{{ t.label }}</button>
     </div>
 
