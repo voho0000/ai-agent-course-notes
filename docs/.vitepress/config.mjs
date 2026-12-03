@@ -1,4 +1,21 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+
+// 上課筆記的側欄由資料夾產生：docs/study/<課程代稱>/index.md 是課程頁，其餘 .md 依檔名排序為各堂。
+const studyDir = fileURLToPath(new URL('../study/', import.meta.url))
+const heading = (file) => readFileSync(file, 'utf8').match(/^# (.+)$/m)?.[1] ?? file
+const studyCourses = readdirSync(studyDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && existsSync(`${studyDir}${d.name}/index.md`))
+  .map((d) => ({
+    text: heading(`${studyDir}${d.name}/index.md`),
+    link: `/study/${d.name}/`,
+    collapsed: false,
+    items: readdirSync(`${studyDir}${d.name}`)
+      .filter((f) => f.endsWith('.md') && f !== 'index.md')
+      .sort()
+      .map((f) => ({ text: heading(`${studyDir}${d.name}/${f}`), link: `/study/${d.name}/${f.slice(0, -3)}` }))
+  }))
 
 export default defineConfig({
   lang: 'zh-Hant',
@@ -10,9 +27,13 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '開發者版', link: '/developer/', activeMatch: '^/developer/' },
-      { text: '臨床醫師版', link: '/clinical/', activeMatch: '^/clinical/' }
+      { text: '臨床醫師版', link: '/clinical/', activeMatch: '^/clinical/' },
+      { text: '上課筆記', link: '/study/', activeMatch: '^/study/' }
     ],
     sidebar: {
+      '/study/': [
+        { text: '上課筆記', items: [{ text: '進度與用法', link: '/study/' }, ...studyCourses] }
+      ],
       '/developer/': [
         {
           text: '開發者版',

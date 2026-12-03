@@ -11,6 +11,9 @@
 | 開發者版章節 | [docs/developer](docs/developer) |
 | 開發者版圖檔 | [docs/developer/figures](docs/developer/figures) |
 | 臨床醫師版目錄與章節 | [docs/clinical](docs/clinical) |
+| 上課筆記（一門課一個資料夾，側欄自動產生） | [docs/study](docs/study) |
+| 每堂筆記的範本 | [templates/lesson-note.md](templates/lesson-note.md) |
+| 練習程式 | [exercises](exercises) |
 | 原始教材封存、來源索引與圖解製作 | [sources/clinical](sources/clinical) |
 | 網站目錄、章節側欄和搜尋設定 | [docs/.vitepress/config.mjs](docs/.vitepress/config.mjs) |
 
