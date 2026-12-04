@@ -6,7 +6,7 @@
 
 | 課程 | 進度 | 最近一節 |
 |---|---|---|
-| [OpenAI Academy｜Builder Bootcamp: Agents](openai-builder-bootcamp/index.md) | 錄影上完（共 8 節），練習待做 | [第 8 節](openai-builder-bootcamp/08-reliability-flywheel.md) |
+| [OpenAI Academy｜Builder Bootcamp: Agents](openai-builder-bootcamp/index.md) | 錄影上完，筆記完成（共 8 節） | [第 8 節](openai-builder-bootcamp/08-reliability-flywheel.md) |
 
 ## 每節筆記的內容
 

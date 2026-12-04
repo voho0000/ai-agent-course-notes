@@ -37,6 +37,25 @@
 
 跟 [第 5 節的 Demo 3](05-controls-state-and-humans.md) 的關係：Demo 3 第二次 `run` 傳進去的是 `result.state`，要能這樣「停下來再接回去」，狀態就得存在某個地方。投影片說 `session` 適合可接續的核准流程，指的就是這種情況。（這一句是 AI 的整理，不是講者說的。）
 
+### 概念檢核 5｜哪種對話策略是最好的預設
+
+投影片第 28 頁 · 錄影裡講者跳過這一頁，直接進 Demo 4
+
+[![OpenAI Academy 投影片第 28 頁原圖](./figures/slide-28.webp)](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=28)
+
+題目：要長期記憶（durable memory）、可接續的核准流程（resumable approval flows），並且由應用程式控制儲存（app-controlled storage），哪一種對話策略是最好的預設？
+
+| 選項 | 是不是答案 | 為什麼 |
+|---|---|---|
+| A `result.history`（Python 是 `result.to_input_list()`） | 不是 | 應用程式的掌控最大，但存取都要自己做，不是預設的選擇 |
+| **B `session`** | **是** | 第 27 頁的經驗法則原文就是這三個條件：長期記憶、可接續的核准流程、自己控制儲存 |
+| C `conversationId` | 不是 | 狀態放在 OpenAI 的 Conversations API，不符合「由應用程式控制儲存」 |
+| D `previousResponseId` | 不是 | 最輕量，只是接著上一個回應走，狀態同樣不在自己這邊 |
+
+答案是 B。投影片沒有附答案，講者也沒有講這一題；答案與各選項的理由是 AI 對照第 27 頁整理的。
+
+題目順帶透露了兩個名稱在 TypeScript 與 Python 的寫法不同：`result.history` 對應 `result.to_input_list()`，`previousResponseId` 對應 `previous_response_id`。
+
 ### Demo 4｜同一個 session 接續對話（One session carries the conversation）
 
 錄影 47:09–50:17，不在投影片上，畫面擷取自錄影（依播放器的英文自動字幕整理）。
