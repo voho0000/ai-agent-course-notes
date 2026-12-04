@@ -5,7 +5,7 @@ export const editions = [
     name: '開發者版',
     line: '開發者線',
     link: '/developer/',
-    summary: '九門主課與四項補充教材，涵蓋 Agent 編排、評估、部署和人機團隊。',
+    summary: '九門主課與五項補充教材，涵蓋 Agent 編排、評估、部署和人機團隊。',
     courses: [
       { no: '01', title: 'Claude Platform 101', link: '/developer/claude-platform', use: 'Messages API、手寫迴圈、工具、脈絡管理和託管 agent' },
       { no: '02', title: 'OpenAI Builder Bootcamp', link: '/developer/openai-builder-bootcamp', use: 'agent loop、核准、工具編排與評估怎麼串起來' },
@@ -19,7 +19,8 @@ export const editions = [
       { no: '10', title: 'Claude Agent Skills', link: '/developer/claude-skills', extra: true, use: '把操作知識、參考與驗證程式做成可重用能力' },
       { no: '11', title: 'Google Skills ADK', link: '/developer/google-adk', extra: true, use: 'Python／YAML、工具、Session、State 與 Memory' },
       { no: '12', title: 'Claude Code in action', link: '/developer/claude-code', extra: true, use: 'CLAUDE.md、hooks、headless、GitHub 與驗證' },
-      { no: '13', title: 'Codex Bootcamp 301', link: '/developer/codex-bootcamp', extra: true, use: '計畫、subagents、exec、SDK 與 CI/PR' }
+      { no: '13', title: 'Codex Bootcamp 301', link: '/developer/codex-bootcamp', extra: true, use: '計畫、subagents、exec、SDK 與 CI/PR' },
+      { no: '14', title: 'OpenAI｜上線與最佳化', link: '/developer/openai-production-optimization', extra: true, use: '準確度、延遲、成本的取捨，caching 與 Batch' }
     ]
   },
   {
