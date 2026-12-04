@@ -22,6 +22,31 @@
 
 講者補充：這堂課不會講評估（evals），OpenAI 另外有一堂專門講 evals 的課，要知道怎麼最佳化就去上那一堂。
 
+### 客服範例（Customer example）
+
+投影片第 13 頁 · 錄影 15:00–15:46（依播放器的英文自動字幕整理）
+
+[![OpenAI Academy 投影片第 13 頁原圖](./figures/slide-13.webp)](https://d2xo500swnpgl1.cloudfront.net/slide-upload/oaiacademy/Academy-Agents-Tool-Orchestration-Agents-SDK-API-Participant-Edition-08-25-2026-2545b347-33c0-4402-8b78-3ae5907cee02-1787711734007.pdf#page=13)
+
+講者說：把前一頁的元件拼在一起，一個簡單的例子大概長這樣，這是客服流程（customer service flow）很好的代表。
+
+| 步驟 | 投影片右側標的 |
+|---|---|
+| 客戶進線（Customer inbound request） | 聊天（Chat） |
+| 檢查政策（Policy check） | GPT-5.6 Luna |
+| 規劃（Plan） | GPT-5.6 Sol |
+| 呼叫工具（Call tools） | CRM、ERP |
+| 決定（Decide） | GPT-5.6 Terra |
+| 呼叫工具（Call tools） | 發起退款（Initiate refund） |
+| 確認退款（Confirm refund） | GPT-5.6 Luna |
+
+講者講了兩件事：
+
+- **不同步驟用不同模型，因為工作量不一樣。** 政策檢查的範圍可以很窄；規劃需要多一點智力與能力；有後果的動作（consequential actions）需要驗證與確認。
+- **不要把這頁截圖下來照抄這個分派方式。** 這頁的用意是讓你知道：設計 agent 時，要把**推理（reasoning）、工具執行（tool execution）、授權（authorization）**用對的方式分開。
+
+之後的 demo 都沿用這個客服情境：查訂單（[第 4 節 Demo 2](04-tool-contracts.md)）、退款要先核准（[第 5 節 Demo 3](05-controls-state-and-humans.md)）、追問到貨日（[第 6 節 Demo 4](06-conversation-strategy.md)）。「推理和授權分開」在第 5 節第 26 頁會再講一次：推理和權限不是同一件事。（這一段是 AI 的整理，不是講者說的。）
+
 ### Agents SDK 的基本元件（primitives）
 
 投影片第 14 頁 · 錄影 15:46–17:24
