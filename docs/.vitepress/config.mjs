@@ -87,7 +87,8 @@ export default defineConfig({
             { text: 'Google Skills ADK', link: '/developer/google-adk' },
             { text: 'Claude Code in action', link: '/developer/claude-code' },
             { text: 'Codex Bootcamp 301', link: '/developer/codex-bootcamp' },
-            { text: 'OpenAI｜上線與最佳化', link: '/developer/openai-production-optimization' }
+            { text: 'OpenAI｜上線與最佳化', link: '/developer/openai-production-optimization' },
+            { text: 'Anthropic｜Agent 評估入門', link: '/developer/anthropic-agent-evals' }
           ]
         }
       ],

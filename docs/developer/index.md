@@ -1,6 +1,6 @@
 # 開發者版
 
-9 門主課與 5 項補充教材，涵蓋 agent 執行、工具、狀態、評估、部署與 CI/CD。每章附原課入口與教材範圍。更新於 2026 年 12 月 4 日。
+9 門主課與 6 項補充教材，涵蓋 agent 執行、工具、狀態、評估、部署與 CI/CD。每章附原課入口與教材範圍。更新於 2026 年 12 月 4 日。
 
 ![各課程的主要使用情境](figures/01-course-map.png)
 
@@ -18,7 +18,7 @@
 | [08 · Stanford Online Agentic AI](stanford-agentic-ai.md) | 想理解 test-time scaling、驗證、記憶和長任務評估 | 2026 Professional 公開主題，加讀公開的 2025 CS329A 課表 |
 | [09 · Anthropic｜建立人機團隊](human-agent-teams.md) | 想讓共用 agent 找到決議、按角色分工並逐步擴大委派 | 五堂、課程演練與官方團隊實務文章 |
 
-## 五項補充教材
+## 六項補充教材
 
 | 筆記 | 主要差異 |
 |---|---|
@@ -27,6 +27,7 @@
 | [12 · Claude Code in action](claude-code.md) | 9 堂。長時間控制、CLAUDE.md、hooks、headless、GitHub 和驗證 |
 | [13 · Codex Bootcamp 301](codex-bootcamp.md) | 進階場。計畫、工作範圍、subagents、exec、SDK 與 CI/PR |
 | [14 · OpenAI Builder Bootcamp: Production & Optimization](openai-production-optimization.md) | 上線前後怎麼在準確度、延遲、成本之間取捨。延遲拆解、prompt caching、Batch 與算力方案 |
+| [15 · Anthropic｜Demystifying evals for AI agents](anthropic-agent-evals.md) | 文章。評估的名詞、三種評分器、四類 agent 的評法、從零開始的九個步驟 |
 
 ## 怎麼比較
 
