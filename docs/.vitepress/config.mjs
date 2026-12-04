@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
-// 上課筆記的側欄由資料夾產生：docs/study/<課程代稱>/index.md 是課程頁，其餘 .md 依檔名排序為各堂。
+// 上課筆記的側欄由資料夾產生：docs/study/<課程代稱>/index.md 是課程頁，其餘 .md 依檔名排序為各節。
 const studyDir = fileURLToPath(new URL('../study/', import.meta.url))
 const heading = (file) => readFileSync(file, 'utf8').match(/^# (.+)$/m)?.[1] ?? file
 const studyCourses = readdirSync(studyDir, { withFileTypes: true })
